@@ -371,6 +371,48 @@
     "text": "Footnotes\n\n\nIn programming, “variables” are used to store information in memory. In R, a language used for statistics, these are commonly referred to as “objects” to avoid confusion with the use of “variable” in relation to your data (i.e., a column in your dataset, your independent/dependent variables). You will see these referred to as either, and either is fine.↩︎\nIf you already have some programming experience, you might be more used to using the = symbol to assign values. This works fine in R too so can be used if you prefer. However, using the &lt;- is more clearly distinguished from other aspects of R code, and so is more readily used/taught.↩︎\nIf you wish to read in different file types in the future (e.g., .xlsx, .sav), there are many different bespoke packages available that will support you in doing this (e.g., read_excel, haven).↩︎\nThe eagle-eyed among you might also see that you have your first example of rainbow brackets, if you turned on this setting during the set-up task!↩︎\nUniversity machines have this package ready installed. If you are using your own machine, you will need to install the car package first. You can do this by running install.packages(\"car\").You only need to do this once, so can type it directly into the console.↩︎"
   },
   {
+    "objectID": "10_bayes.html",
+    "href": "10_bayes.html",
+    "title": "Bayesian statistics",
+    "section": "",
+    "text": "In this practical, we will work through several examples of calculating Bayes Factors using the BayesFactor package (Morey & Rouder, 2024). This is a simple and effective way of incorporating Bayesian methods alongside standard frequentist significance testing. Indeed, some people advocate reporting a “B for every P” (e.g., Dienes & Mclatchie, 2018) to facilitate the interpretation of null findings. You might encounter Bayes Factors as you read recent literature for your other advanced options.\nNote that Bayesian modelling is an approach that can be broadly applied, rather than a single statistical method. That is, there are Bayesian versions of pretty much every technique we’ve learned in this module! This means that it can get very complex. However, we will stick to considering how Bayes Factors can supplement the frequentist tests you learned about in Years 1 and 2.\n\n\n\n\n\n\nNote\n\n\n\nAs a reminder, this week’s learning objectives are to:\n\nRecall core principles of frequentist statistics\nDescribe the philosophy behind Bayesian statistics\nExplain how prior and posterior probability distributions are used in Bayesian inference\nCompare alternative models by interpreting Bayes Factors as evidence\nDiscuss the relative merits of frequentist and Bayesian statistical approaches"
+  },
+  {
+    "objectID": "10_bayes.html#create-a-script",
+    "href": "10_bayes.html#create-a-script",
+    "title": "Bayesian statistics",
+    "section": "2.1 Create a script",
+    "text": "2.1 Create a script\nStart with the usual set-up steps for the practical sessions:\n\nOpen your ARM_Practicals.Rproj file in RStudio\nCreate a new script and save it in your scripts/ folder as ARM10_Bayes.R\n\nThe data we will work with today is the same data that we used for the very first practical, where we learned how to run basic statistical tests in R. If you don’t have this on your current machine, re-download the data from the VLE and save it in your data folder."
+  },
+  {
+    "objectID": "10_bayes.html#load-packages",
+    "href": "10_bayes.html#load-packages",
+    "title": "Bayesian statistics",
+    "section": "2.2 Load packages",
+    "text": "2.2 Load packages\nInstall the BayesFactor package using install.packages() or the packages tab. Once it is installed, you can load it at the top of your script ready for today. You will also need the tidyverse package loaded for some simple data manipulation.\n\nlibrary(BayesFactor)\nlibrary(tidyverse)"
+  },
+  {
+    "objectID": "10_bayes.html#load-data",
+    "href": "10_bayes.html#load-data",
+    "title": "Bayesian statistics",
+    "section": "2.3 Load data",
+    "text": "2.3 Load data\nLoad the two datasets for today’s session. If you remember, these two datasets looked at working memory capacity in relation to gaming.\n\n# Load data\ngamer_dat &lt;- read.csv(\"./data/ARM1_data1_gamers.csv\")\ntype_dat &lt;- read.csv(\"./data/ARM1_data2_gametype.csv\")\n\nThe first dataset (gamer_dat) compared the working memory capacity of gamers and non-gamers, whereas the type_dat dataset focused on the different types of games that gamers played. Inspect the data frames to remind yourself what these looked like."
+  },
+  {
+    "objectID": "10_bayes.html#challenge-yourself",
+    "href": "10_bayes.html#challenge-yourself",
+    "title": "Bayesian statistics",
+    "section": "7.1 Challenge yourself",
+    "text": "7.1 Challenge yourself\nRun a full sensitivity analysis on the t-test analysis above. The aim is to produce a plot that shows how the Bayes Factor changes as the prior scale is increased from 0.1 to 4, in steps of 0.1 (similar to the one linked above).\nYou will need to create a for loop (like you did in the stochastic methods practical) and extract the Bayes Factor values for each model. Here are some hints:\n\nBefore your loop, you will need to create an empty list to store Bayes Factors.\nYou might also want to create a variable that starts at 0, then increases by one each time through the loop. You can use this variable to index which row/entry of your list to store the output in each time.\nYou can use the seq() function to specify the different scale values. We used this in plotting above, and you can inspect the help files to see how it works.\nYou can extract the Bayes Factor from the model output as follows: bf_list[n] &lt;- extractBF(bf, onlybf = TRUE) , where bf is the output of the ttestBF() command above, and bf_list is the name of your list to store the output.\nAfter you’ve run your loop to calculate the different Bayes Factor values, you should display them in a figure. You can plot your different scale values on the x-axis, and resulting Bayes Factors on the y-axis.\n\nIs the function a straight line, or does it peak around some optimal value? Would your conclusions about these data have changed based on the values of the prior that you selected?"
+  },
+  {
+    "objectID": "10_bayes.html#further-learning",
+    "href": "10_bayes.html#further-learning",
+    "title": "Bayesian statistics",
+    "section": "7.2 Further learning",
+    "text": "7.2 Further learning\nThis week’s core reading is on the VLE as usual. If you want to gain more interactive experience, there’s a whole DataCamp course on Bayesian Data Analysis, although note that this goes into some quite advanced issues on distributions that were beyond today’s practical.\n\n\n\n\n\n\nHow’s it going?\n\n\n\nLet us know how today went via this quick survey—rate the difficulty and length, and leave any comments that would help for us to know (positive comments welcome too!). You will need to be logged in with your university account to respond, but your submission is anonymous.\nFor more general questions about the practical, please post them on the VLE Discussion Board."
+  },
+  {
     "objectID": "0_setup.html",
     "href": "0_setup.html",
     "title": "Getting set up for the module",
@@ -413,46 +455,39 @@
     "text": "4.2 Rainbow parentheses\nSometimes we will need to wrap things inside multiple nested brackets. You don’t need to worry about what this means for now, but while we’re on the settings, we can set up one of my favourite RStudio features: rainbow parentheses! This setting colour codes your brackets so that you can tell which ones are paired together. And who doesn’t want a bit of colour on their scripts?!\n\nOn the Global Options… window you have open, click on “Code” down the left hand side.\nClick the “Display” tab at the top.\nUnder syntax, check the box that says “Use rainbow parentheses”.\nThen click “Apply”, and/or “OK” to close the window.\n\n\n\n\nGlobal options window with recommended Code Display settings\n\n\nAs for what this has done? Well, you’ll just have to wait and see as we get writing scripts…"
   },
   {
-    "objectID": "10_bayes.html",
-    "href": "10_bayes.html",
-    "title": "Bayesian statistics",
+    "objectID": "11_revision.html",
+    "href": "11_revision.html",
+    "title": "Revision Week",
     "section": "",
-    "text": "In this practical, we will work through several examples of calculating Bayes Factors using the BayesFactor package (Morey & Rouder, 2024). This is a simple and effective way of incorporating Bayesian methods alongside standard frequentist significance testing. Indeed, some people advocate reporting a “B for every P” (e.g., Dienes & Mclatchie, 2018) to facilitate the interpretation of null findings. You might encounter Bayes Factors as you read recent literature for your other advanced options.\nNote that Bayesian modelling is an approach that can be broadly applied, rather than a single statistical method. That is, there are Bayesian versions of pretty much every technique we’ve learned in this module! This means that it can get very complex. However, we will stick to considering how Bayes Factors can supplement the frequentist tests you learned about in Years 1 and 2.\n\n\n\n\n\n\nNote\n\n\n\nAs a reminder, this week’s learning objectives are to:\n\nRecall core principles of frequentist statistics\nDescribe the philosophy behind Bayesian statistics\nExplain how prior and posterior probability distributions are used in Bayesian inference\nCompare alternative models by interpreting Bayes Factors as evidence\nDiscuss the relative merits of frequentist and Bayesian statistical approaches"
+    "text": "You made it! We have now covered all eight of the new statistical methods in this module. This final practical represents a chance to practise applying the knowledge learned in the second half of the module (Weeks 7-10).\nAs in Week 6, this worksheet has been designed in a way that reflects how you will need to use your knowledge in the exam, but with a more practical flavour. This is quite chunky and you might not get through all the exercises today, but you can use it as a revision tool and ask questions on the VLE.\n\n\n\nJust like before, the worksheet will walk you through different analyses applied to a central (fictional) dataset. Where relevant, you can take your pick from three levels of R enthusiasm:\n\n(Wannabee) R Whizz! Use your notes and analysis scripts from previous weeks to perform all the tasks from scratch, without looking at the code suggestions (except where we’ve instructed a practical step you haven’t done before). Recommended for people who are independently motivated to learn and develop R skills.\nR Curious: Click the “Show hint” tab and use the suggestions to set you on your way for each task. Recommended for people who are enjoying learning R but don’t want to get held up at the cost of making it through the worksheet.\nR Overwhelmed: Click the “Show code” tab, and copy and paste the code to generate output where necessary. Recommended for people who want to save learning R for another time.\n\nAs before, you can access these different options flexibly for each task, using the tabs below each question. Remember that you can still ask questions in the practical session or on the VLE as usual, and navigate to earlier practicals via the “Weekly content” tab above.\n\n\n\n\nLet’s return to the same fictional context that we used in Week 6. You were part of a university research team investigating student wellbeing, asking what helps students cope with stress, sleep better, and perform well academically. \nIn this part of the project, you work closely with psychology researchers in the sleep lab to understand more about the relationship between academic stress and sleep quality. Together, you manage to bring 246 undergraduate students into the lab to record their brain activity during a nap (using EEG). You collect additional measures covering both academic stress and sleep hygiene."
   },
   {
-    "objectID": "10_bayes.html#create-a-script",
-    "href": "10_bayes.html#create-a-script",
-    "title": "Bayesian statistics",
-    "section": "2.1 Create a script",
-    "text": "2.1 Create a script\nStart with the usual set-up steps for the practical sessions:\n\nOpen your ARM_Practicals.Rproj file in RStudio\nCreate a new script and save it in your scripts/ folder as ARM10_Bayes.R\n\nThe data we will work with today is the same data that we used for the very first practical, where we learned how to run basic statistical tests in R. If you don’t have this on your current machine, re-download the data from the VLE and save it in your data folder."
+    "objectID": "11_revision.html#this-session",
+    "href": "11_revision.html#this-session",
+    "title": "Revision Week",
+    "section": "",
+    "text": "You made it! We have now covered all eight of the new statistical methods in this module. This final practical represents a chance to practise applying the knowledge learned in the second half of the module (Weeks 7-10).\nAs in Week 6, this worksheet has been designed in a way that reflects how you will need to use your knowledge in the exam, but with a more practical flavour. This is quite chunky and you might not get through all the exercises today, but you can use it as a revision tool and ask questions on the VLE."
   },
   {
-    "objectID": "10_bayes.html#load-packages",
-    "href": "10_bayes.html#load-packages",
-    "title": "Bayesian statistics",
-    "section": "2.2 Load packages",
-    "text": "2.2 Load packages\nInstall the BayesFactor package using install.packages() or the packages tab. Once it is installed, you can load it at the top of your script ready for today. You will also need the tidyverse package loaded for some simple data manipulation.\n\nlibrary(BayesFactor)\nlibrary(tidyverse)"
+    "objectID": "11_revision.html#approaching-the-worksheet",
+    "href": "11_revision.html#approaching-the-worksheet",
+    "title": "Revision Week",
+    "section": "",
+    "text": "Just like before, the worksheet will walk you through different analyses applied to a central (fictional) dataset. Where relevant, you can take your pick from three levels of R enthusiasm:\n\n(Wannabee) R Whizz! Use your notes and analysis scripts from previous weeks to perform all the tasks from scratch, without looking at the code suggestions (except where we’ve instructed a practical step you haven’t done before). Recommended for people who are independently motivated to learn and develop R skills.\nR Curious: Click the “Show hint” tab and use the suggestions to set you on your way for each task. Recommended for people who are enjoying learning R but don’t want to get held up at the cost of making it through the worksheet.\nR Overwhelmed: Click the “Show code” tab, and copy and paste the code to generate output where necessary. Recommended for people who want to save learning R for another time.\n\nAs before, you can access these different options flexibly for each task, using the tabs below each question. Remember that you can still ask questions in the practical session or on the VLE as usual, and navigate to earlier practicals via the “Weekly content” tab above."
   },
   {
-    "objectID": "10_bayes.html#load-data",
-    "href": "10_bayes.html#load-data",
-    "title": "Bayesian statistics",
-    "section": "2.3 Load data",
-    "text": "2.3 Load data\nLoad the two datasets for today’s session. If you remember, these two datasets looked at working memory capacity in relation to gaming.\n\n# Load data\ngamer_dat &lt;- read.csv(\"./data/ARM1_data1_gamers.csv\")\ntype_dat &lt;- read.csv(\"./data/ARM1_data2_gametype.csv\")\n\nThe first dataset (gamer_dat) compared the working memory capacity of gamers and non-gamers, whereas the type_dat dataset focused on the different types of games that gamers played. Inspect the data frames to remind yourself what these looked like."
+    "objectID": "11_revision.html#fictional-context",
+    "href": "11_revision.html#fictional-context",
+    "title": "Revision Week",
+    "section": "",
+    "text": "Let’s return to the same fictional context that we used in Week 6. You were part of a university research team investigating student wellbeing, asking what helps students cope with stress, sleep better, and perform well academically. \nIn this part of the project, you work closely with psychology researchers in the sleep lab to understand more about the relationship between academic stress and sleep quality. Together, you manage to bring 246 undergraduate students into the lab to record their brain activity during a nap (using EEG). You collect additional measures covering both academic stress and sleep hygiene."
   },
   {
-    "objectID": "10_bayes.html#challenge-yourself",
-    "href": "10_bayes.html#challenge-yourself",
-    "title": "Bayesian statistics",
-    "section": "7.1 Challenge yourself",
-    "text": "7.1 Challenge yourself\nRun a full sensitivity analysis on the t-test analysis above. The aim is to produce a plot that shows how the Bayes Factor changes as the prior scale is increased from 0.1 to 4, in steps of 0.1 (similar to the one linked above).\nYou will need to create a for loop (like you did in the stochastic methods practical) and extract the Bayes Factor values for each model. Here are some hints:\n\nBefore your loop, you will need to create an empty list to store Bayes Factors.\nYou might also want to create a variable that starts at 0, then increases by one each time through the loop. You can use this variable to index which row/entry of your list to store the output in each time.\nYou can use the seq() function to specify the different scale values. We used this in plotting above, and you can inspect the help files to see how it works.\nYou can extract the Bayes Factor from the model output as follows: bf_list[n] &lt;- extractBF(bf, onlybf = TRUE) , where bf is the output of the ttestBF() command above, and bf_list is the name of your list to store the output.\nAfter you’ve run your loop to calculate the different Bayes Factor values, you should display them in a figure. You can plot your different scale values on the x-axis, and resulting Bayes Factors on the y-axis.\n\nIs the function a straight line, or does it peak around some optimal value? Would your conclusions about these data have changed based on the values of the prior that you selected?"
-  },
-  {
-    "objectID": "10_bayes.html#further-learning",
-    "href": "10_bayes.html#further-learning",
-    "title": "Bayesian statistics",
-    "section": "7.2 Further learning",
-    "text": "7.2 Further learning\nThis week’s core reading is on the VLE as usual. If you want to gain more interactive experience, there’s a whole DataCamp course on Bayesian Data Analysis, although note that this goes into some quite advanced issues on distributions that were beyond today’s practical.\n\n\n\n\n\n\nHow’s it going?\n\n\n\nLet us know how today went via this quick survey—rate the difficulty and length, and leave any comments that would help for us to know (positive comments welcome too!). You will need to be logged in with your university account to respond, but your submission is anonymous.\nFor more general questions about the practical, please post them on the VLE Discussion Board."
+    "objectID": "11_revision.html#footnotes",
+    "href": "11_revision.html#footnotes",
+    "title": "Revision Week",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nYes this would be a slightly flawed approach, but that’s not the point of the exercise!↩︎\nWhy stop at 30Hz? Above about 30Hz, EEG recorded from the scalp picks up a lot of activity that isn’t from the brain, such as electrical signals from muscles in the face, jaw and neck, and noise from equipment and power lines. Researchers do study higher-frequency brain activity (e.g., gamma waves), but this requires careful cleaning of the data first. Since we aren’t really too focused on cleaning our data, and the sleep rhythms we care about are all well below 30Hz, stopping here helps keep our focus on the brain!↩︎"
   },
   {
     "objectID": "2_meta-analysis.html",
